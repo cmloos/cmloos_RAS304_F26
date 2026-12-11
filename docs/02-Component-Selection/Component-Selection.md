@@ -7,7 +7,7 @@ title: Component Selection
 
 For each part in the Bill of Materials, this page compares the selected part against other types of parts that do a similar job, then gives the choice and the reasoning. Prices are the unit prototype prices from the BOM (11/4/2026).
 
-<!-- IMAGES: every line that starts with ![Add image ...] is a placeholder. Save your picture in the assets folder using the filename shown, or change the filename to match your file. Delete the line for any option you don't want to show. -->
+<!-- IMAGES: each image line below is commented out. To show a picture, save it in the assets folder with the filename shown (or change the filename) and remove the <!-- and --> around that line. -->
 
 ---
 
@@ -15,7 +15,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 1. PIC18F56Q71 Curiosity Nano (selected)
 
-![Add image: PIC18F56Q71 Curiosity Nano](assets/mcu-1.jpg)
+<!-- ![Add image: PIC18F56Q71 Curiosity Nano](assets/mcu-1.jpg) -->
 
 - $10.61/each
 - [Link to product](https://www.mouser.com/en/ProductDetail/Microchip-Technology/EV01G21A?qs=sGAEpiMZZMuqBwn8WqcFUipNgoezRlc4%2FIjKGu4wbeDzQiLSjFbQ3g%3D%3D)
@@ -27,7 +27,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 2. Bare PIC18F56Q71 chip on a custom PCB
 
-![Add image: bare microcontroller](assets/mcu-2.jpg)
+<!-- ![Add image: bare microcontroller](assets/mcu-2.jpg) -->
 
 | Pros | Cons |
 |---|---|
@@ -35,7 +35,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 3. Arduino-style or ESP32 development board
 
-![Add image: Arduino or ESP32 board](assets/mcu-3.jpg)
+<!-- ![Add image: Arduino or ESP32 board](assets/mcu-3.jpg) -->
 
 | Pros | Cons |
 |---|---|
@@ -51,7 +51,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 1. DC barrel jack, 5.5 mm / 2.1 mm (selected)
 
-![Add image: DC barrel jack](assets/jack-1.jpg)
+<!-- ![Add image: DC barrel jack](assets/jack-1.jpg) -->
 
 - $1.75/each
 - [Link to product](https://www.mouser.com/en/ProductDetail/SparkFun/PRT-00119?qs=WyAARYrbSnbnQpS9xf%252Bx5A%3D%3D)
@@ -62,7 +62,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 2. USB-C power connector
 
-![Add image: USB-C connector](assets/jack-2.jpg)
+<!-- ![Add image: USB-C connector](assets/jack-2.jpg) -->
 
 | Pros | Cons |
 |---|---|
@@ -70,7 +70,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 3. Screw terminal block
 
-![Add image: screw terminal block](assets/jack-3.jpg)
+<!-- ![Add image: screw terminal block](assets/jack-3.jpg) -->
 
 | Pros | Cons |
 |---|---|
@@ -86,7 +86,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 1. Fuse holder with replaceable fuse (selected)
 
-![Add image: PCB fuse holder](assets/fuse-1.jpg)
+<!-- ![Add image: PCB fuse holder](assets/fuse-1.jpg) -->
 
 - $0.64/each
 - [Link to product](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/696106003002?qs=sGAEpiMZZMuxTAA0eeO5G4B6PR9Rh8ggScEwQJ9n4m1SmoGpvHrFQg%3D%3D)
@@ -98,7 +98,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 2. Resettable PTC fuse
 
-![Add image: PTC resettable fuse](assets/fuse-2.jpg)
+<!-- ![Add image: PTC resettable fuse](assets/fuse-2.jpg) -->
 
 | Pros | Cons |
 |---|---|
@@ -120,7 +120,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 1. LM7805 linear regulator, TO-220 (selected)
 
-![Add image: LM7805 regulator](assets/reg-1.jpg)
+<!-- ![Add image: LM7805 regulator](assets/reg-1.jpg) -->
 
 - $1.86/each
 - [Link to product](https://www.mouser.com/en/ProductDetail/Texas-Instruments/LM7805CT-NOPB?qs=OYMYEaN9QmBS2GvaX6GSkQ%3D%3D)
@@ -132,7 +132,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 2. Switching buck converter module
 
-![Add image: buck converter module](assets/reg-2.jpg)
+<!-- ![Add image: buck converter module](assets/reg-2.jpg) -->
 
 | Pros | Cons |
 |---|---|
@@ -140,7 +140,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 3. Low-dropout (LDO) regulator
 
-![Add image: LDO regulator](assets/reg-3.jpg)
+<!-- ![Add image: LDO regulator](assets/reg-3.jpg) -->
 
 | Pros | Cons |
 |---|---|
@@ -156,7 +156,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 1. Leaded ceramic capacitor, 0.33 µF, 50 V, BX (selected for C1)
 
-![Add image: leaded ceramic capacitor](assets/cap-1.jpg)
+<!-- ![Add image: leaded ceramic capacitor](assets/cap-1.jpg) -->
 
 - $4.12/each
 - [Link to product](https://www.mouser.com/en/ProductDetail/KEMET/C066T334K5X5CS?qs=sGAEpiMZZMuMW9TJLBQkXsdd8p8aH65oEG8VN%252BbLMAU%3D)
@@ -168,7 +168,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 2. Surface-mount ceramic capacitor, 0.1 µF, 100 V, X7R, 0805 (selected for C2)
 
-![Add image: 0805 ceramic capacitor](assets/cap-2.jpg)
+<!-- ![Add image: 0805 ceramic capacitor](assets/cap-2.jpg) -->
 
 - $0.15/each
 - [Link to product](https://www.mouser.com/en/ProductDetail/Walsin/MG21B104K101CT?qs=7D1LtPJG0i0otz5CFAosWA%3D%3D)
@@ -180,7 +180,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 3. Aluminum electrolytic capacitor
 
-![Add image: electrolytic capacitor](assets/cap-3.jpg)
+<!-- ![Add image: electrolytic capacitor](assets/cap-3.jpg) -->
 
 | Pros | Cons |
 |---|---|
@@ -196,7 +196,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 1. 2×4 pin header, 0.1 in pitch (selected)
 
-![Add image: 2x4 pin header](assets/header-1.jpg)
+<!-- ![Add image: 2x4 pin header](assets/header-1.jpg) -->
 
 - $1.23/each
 - [Link to product](https://www.mouser.com/en/ProductDetail/Amphenol-FCI/67996-208HLF?qs=sGAEpiMZZMvlX3nhDDO4AEsbePljJFjKhS%2F%252BUT78ZII%3D)
@@ -208,7 +208,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 2. Locking connector (JST-XH style)
 
-![Add image: JST connector](assets/header-2.jpg)
+<!-- ![Add image: JST connector](assets/header-2.jpg) -->
 
 | Pros | Cons |
 |---|---|
@@ -216,7 +216,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 3. Screw terminal block
 
-![Add image: screw terminal block](assets/header-3.jpg)
+<!-- ![Add image: screw terminal block](assets/header-3.jpg) -->
 
 | Pros | Cons |
 |---|---|
@@ -232,7 +232,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 1. Green SMD LED, 0402 (selected)
 
-![Add image: 0402 LED](assets/led-1.jpg)
+<!-- ![Add image: 0402 LED](assets/led-1.jpg) -->
 
 - $0.29/each
 - [Link to product](https://www.mouser.com/en/ProductDetail/Dialight/599-1A80-147F?qs=sGAEpiMZZMt82OzCyDsLFLVDvQtOIH0EjW8RcT%252B1rzE%3D)
@@ -244,7 +244,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 2. Through-hole 5 mm LED
 
-![Add image: 5 mm LED](assets/led-2.jpg)
+<!-- ![Add image: 5 mm LED](assets/led-2.jpg) -->
 
 | Pros | Cons |
 |---|---|
@@ -252,7 +252,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 3. SMD LED, 0603 or 0805
 
-![Add image: 0805 LED](assets/led-3.jpg)
+<!-- ![Add image: 0805 LED](assets/led-3.jpg) -->
 
 | Pros | Cons |
 |---|---|
@@ -268,7 +268,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 1. NTC thermistor, 100 Ω, surface mount (selected)
 
-![Add image: NTC thermistor](assets/temp-1.jpg)
+<!-- ![Add image: NTC thermistor](assets/temp-1.jpg) -->
 
 - $0.12/each
 - [Link to product](https://www.mouser.com/en/ProductDetail/Panasonic-Industry/ERT-J1VA101J?qs=sGAEpiMZZMsZt0HrY5I79knXTKm4FRROrF9SSJvhEVQ%3D)
@@ -280,7 +280,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 2. Analog temperature IC (LM35 or TMP36 style)
 
-![Add image: analog temperature sensor](assets/temp-2.jpg)
+<!-- ![Add image: analog temperature sensor](assets/temp-2.jpg) -->
 
 | Pros | Cons |
 |---|---|
@@ -288,7 +288,7 @@ For each part in the Bill of Materials, this page compares the selected part aga
 
 ### 3. Digital temperature sensor (DS18B20 or I²C type)
 
-![Add image: digital temperature sensor](assets/temp-3.jpg)
+<!-- ![Add image: digital temperature sensor](assets/temp-3.jpg) -->
 
 | Pros | Cons |
 |---|---|
