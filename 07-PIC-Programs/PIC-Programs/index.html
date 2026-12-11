@@ -29,7 +29,7 @@
 
     
       
-        <title>PIC Programs - Connor's RAS304 Datasheet</title>
+        <title>Dual-Motor PID Controller - Connor's RAS304 Datasheet</title>
       
     
     
@@ -91,6 +91,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#dual-motor-pid-controller" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -122,7 +127,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              PIC Programs
+              Dual-Motor PID Controller
             
           </span>
         </div>
@@ -873,6 +878,26 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dual-Motor PID Controller
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
         
@@ -881,7 +906,7 @@
   <span class="md-ellipsis">
     
   
-    PIC Programs
+    Dual-Motor PID Controller
   
 
     
@@ -890,6 +915,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#how-it-fits-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it fits together
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-mainc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. main.c
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-pid_systemc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. pid_system.c
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-testprogrampy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. TestProgram.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -985,6 +1073,60 @@
   
   
   
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#how-it-fits-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it fits together
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-mainc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. main.c
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-pid_systemc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. pid_system.c
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-testprogrampy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. TestProgram.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -1057,7 +1199,246 @@
   
 
 
-  <h1>PIC Programs</h1>
+<h1 id="dual-motor-pid-controller">Dual-Motor PID Controller</h1>
+<p>A microcontroller program that runs two independent PID loops. A PC sends target angles for each motor over USB, the motor positions arrive over a second UART, and the controller sends back a drive value for each motor.</p>
+<!-- Add a photo, GIF, or video of the project here, for example: -->
+<!-- ![Demo](assets/demo.gif) -->
+
+<h2 id="how-it-fits-together">How it fits together</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entry point</td>
+<td><code>main.c</code></td>
+<td>Initializes the system and PID controllers, then polls both UARTs forever</td>
+</tr>
+<tr>
+<td>Controller</td>
+<td><code>pid_system.c</code></td>
+<td>Parses packets, runs the PID math, sends drive values back</td>
+</tr>
+<tr>
+<td>PC test tool</td>
+<td><code>TestProgram.py</code></td>
+<td>Sends target angles over USB serial and prints the feedback</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Data flow</strong></p>
+<ol>
+<li><code>TestProgram.py</code> sends a setpoint packet over USB (UART2, USB CDC).</li>
+<li>An external sender reports the motor positions on UART4.</li>
+<li>For each position packet, the PID runs for both motors and the drive values go back out on UART4.</li>
+</ol>
+<hr>
+<h2 id="1-mainc">1. <code>main.c</code></h2>
+<p>The main loop does no work itself. It calls two handlers that each drain their UART and act on any complete packet.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"mcc_generated_files/system/system.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"pid_system.h"</span>
+<span class="cm">/*</span>
+<span class="cm">    Main application</span>
+<span class="cm">*/</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">SYSTEM_Initialize</span><span class="p">();</span>
+<span class="w">    </span><span class="n">PID_Init</span><span class="p">();</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PID_ProcessSetpoints</span><span class="p">();</span><span class="w"> </span><span class="c1">// Handle USB CDC data for target angles/setpoints</span>
+<span class="w">        </span><span class="n">PID_ProcessUART</span><span class="p">();</span><span class="w">      </span><span class="c1">// Handle UART4 data for motor positions and drive outputs</span>
+<span class="w">    </span><span class="p">}</span><span class="w">    </span>
+<span class="p">}</span>
+</code></pre></div>
+<hr>
+<h2 id="2-pid_systemc">2. <code>pid_system.c</code></h2>
+<p>This file holds the PID controllers and both packet parsers.</p>
+<p><strong>Packet formats</strong> (all values little-endian, 12-bit range 0–4095):</p>
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setpoints in (UART2)</td>
+<td><code>[0xA5][sp1_L][sp1_H][sp2_L][sp2_H][0x5A]</code></td>
+</tr>
+<tr>
+<td>Positions in (UART4)</td>
+<td><code>[0xAA][pos1_L][pos1_H][pos2_L][pos2_H][0x55]</code></td>
+</tr>
+<tr>
+<td>Drive out (UART4)</td>
+<td><code>[0xAA][drive1][drive2][0x55]</code> (each drive is 0–255)</td>
+</tr>
+</tbody>
+</table>
+<p>Incoming values are normalized to 0.0–1.0 by dividing by 4095, and each PID output is clamped to the same 0.0–1.0 range.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"pid_system.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"mcc_generated_files/uart/uart2.h"</span><span class="w"> </span><span class="c1">// USB CDC mapped UART</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"mcc_generated_files/uart/uart4.h"</span><span class="w"> </span><span class="c1">// Motor position UART</span>
+
+<span class="c1">// --- PID Structure and Parameters --- //</span>
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">kp</span><span class="p">,</span><span class="w"> </span><span class="n">ki</span><span class="p">,</span><span class="w"> </span><span class="n">kd</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">setpoint</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">last_error</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">integral</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">output</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">PID_t</span><span class="p">;</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">PID_t</span><span class="w"> </span><span class="n">pid_motor1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">kp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">ki</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">kd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">setpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="k">static</span><span class="w"> </span><span class="n">PID_t</span><span class="w"> </span><span class="n">pid_motor2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">kp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">ki</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">kd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">setpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+
+<span class="cp">#define PKT_START_POS 0xAA</span>
+<span class="cp">#define PKT_END_POS   0x55</span>
+<span class="cp">#define PKT_START_SP  0xA5</span>
+<span class="cp">#define PKT_END_SP    0x5A</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">posRxBuffer</span><span class="p">[</span><span class="mi">10</span><span class="p">];</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">posRxIndex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">spRxBuffer</span><span class="p">[</span><span class="mi">10</span><span class="p">];</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">spRxIndex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="c1">// --- PID Update Logic --- //</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">PID_Update</span><span class="p">(</span><span class="n">PID_t</span><span class="w"> </span><span class="o">*</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">measurement</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">setpoint</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">measurement</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">integral</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">error</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">derivative</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">last_error</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">kp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">ki</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">integral</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">kd</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">derivative</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">last_error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">error</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">output</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">output</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">pid</span><span class="o">-&gt;</span><span class="n">output</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">PID_Init</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">pid_motor1</span><span class="p">.</span><span class="n">kp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span><span class="w"> </span><span class="n">pid_motor1</span><span class="p">.</span><span class="n">ki</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">pid_motor1</span><span class="p">.</span><span class="n">kd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pid_motor2</span><span class="p">.</span><span class="n">kp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span><span class="w"> </span><span class="n">pid_motor2</span><span class="p">.</span><span class="n">ki</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">pid_motor2</span><span class="p">.</span><span class="n">kd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pid_motor1</span><span class="p">.</span><span class="n">last_error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pid_motor2</span><span class="p">.</span><span class="n">last_error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pid_motor1</span><span class="p">.</span><span class="n">integral</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pid_motor2</span><span class="p">.</span><span class="n">integral</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pid_motor1</span><span class="p">.</span><span class="n">setpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pid_motor2</span><span class="p">.</span><span class="n">setpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// --- Process Setpoints from UART2 (USB CDC) --- //</span>
+<span class="c1">// Format: [0xA5][sp1_L][sp1_H][sp2_L][sp2_H][0x5A]</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">PID_ProcessSetpoints</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">UART2_IsRxReady</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UART2_Read</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">spRxIndex</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">PKT_START_SP</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">        </span><span class="n">spRxBuffer</span><span class="p">[</span><span class="n">spRxIndex</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">byte</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">spRxIndex</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">spRxBuffer</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">PKT_START_SP</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">spRxBuffer</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">PKT_END_SP</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">sp1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spRxBuffer</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">spRxBuffer</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span>
+<span class="w">                </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">sp2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spRxBuffer</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">spRxBuffer</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span>
+<span class="w">                </span><span class="c1">// Normalize to 0.0–1.0 (assume 0-4095 for full range, or use your own scale)</span>
+<span class="w">                </span><span class="n">pid_motor1</span><span class="p">.</span><span class="n">setpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sp1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">4095.0</span><span class="p">;</span>
+<span class="w">                </span><span class="n">pid_motor2</span><span class="p">.</span><span class="n">setpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sp2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">4095.0</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">spRxIndex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// --- Process Positions from UART4 (external sender) --- //</span>
+<span class="c1">// Format: [0xAA][pos1_L][pos1_H][pos2_L][pos2_H][0x55]</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">PID_ProcessUART</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="n">UART4_IsRxReady</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UART4_Read</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">posRxIndex</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">PKT_START_POS</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">        </span><span class="n">posRxBuffer</span><span class="p">[</span><span class="n">posRxIndex</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">byte</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">posRxIndex</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="p">(</span><span class="n">posRxBuffer</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">PKT_START_POS</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">posRxBuffer</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">PKT_END_POS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">pos1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">posRxBuffer</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">posRxBuffer</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span>
+<span class="w">                </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">pos2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">posRxBuffer</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">posRxBuffer</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span>
+<span class="w">                </span><span class="kt">double</span><span class="w"> </span><span class="n">norm_pos1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pos1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">4095.0</span><span class="p">;</span>
+<span class="w">                </span><span class="kt">double</span><span class="w"> </span><span class="n">norm_pos2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pos2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">4095.0</span><span class="p">;</span>
+<span class="w">                </span><span class="kt">double</span><span class="w"> </span><span class="n">drive1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PID_Update</span><span class="p">(</span><span class="o">&amp;</span><span class="n">pid_motor1</span><span class="p">,</span><span class="w"> </span><span class="n">norm_pos1</span><span class="p">);</span>
+<span class="w">                </span><span class="kt">double</span><span class="w"> </span><span class="n">drive2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PID_Update</span><span class="p">(</span><span class="o">&amp;</span><span class="n">pid_motor2</span><span class="p">,</span><span class="w"> </span><span class="n">norm_pos2</span><span class="p">);</span>
+<span class="w">                </span><span class="c1">// Optionally transmit drives over UART4 as feedback, or use your own transport</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">UART4_IsTxReady</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">UART4_Write</span><span class="p">(</span><span class="n">PKT_START_POS</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">UART4_Write</span><span class="p">((</span><span class="kt">uint8_t</span><span class="p">)(</span><span class="n">drive1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">255</span><span class="p">));</span>
+<span class="w">                    </span><span class="n">UART4_Write</span><span class="p">((</span><span class="kt">uint8_t</span><span class="p">)(</span><span class="n">drive2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">255</span><span class="p">));</span>
+<span class="w">                    </span><span class="n">UART4_Write</span><span class="p">(</span><span class="n">PKT_END_POS</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">posRxIndex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr>
+<h2 id="3-testprogrampy">3. <code>TestProgram.py</code></h2>
+<p>A small PC-side script that uses <a href="https://pyserial.readthedocs.io">pyserial</a>. It asks for a target angle for each motor, converts the angles to 12-bit values, sends the setpoint packet, then listens for one second and prints the drive values that come back.</p>
+<p>Change <code>PORT</code> to match your device (for example <code>COM5</code> on Windows or <code>/dev/ttyACM0</code> on Linux).</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">serial</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="c1"># ----- Settings -----</span>
+<span class="n">PORT</span> <span class="o">=</span> <span class="s1">'COM3'</span>  <span class="c1"># Change this to your CDC port (e.g., COM5, /dev/ttyACM0)</span>
+<span class="n">BAUD</span> <span class="o">=</span> <span class="mi">115200</span>  <span class="c1"># Match baud rate as set in MCC</span>
+<span class="n">TIMEOUT</span> <span class="o">=</span> <span class="mf">0.2</span>  <span class="c1"># Serial read timeout in seconds</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">angle_to_raw</span><span class="p">(</span><span class="n">angle</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert a 0-360 degree angle to 0-4095 (12-bit)"""</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">((</span><span class="mi">4095</span> <span class="o">*</span> <span class="n">angle</span><span class="p">)</span> <span class="o">/</span> <span class="mi">360</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xFFF</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_setpoint_packet</span><span class="p">(</span><span class="n">angle1_deg</span><span class="p">,</span> <span class="n">angle2_deg</span><span class="p">):</span>
+    <span class="n">raw1</span> <span class="o">=</span> <span class="n">angle_to_raw</span><span class="p">(</span><span class="n">angle1_deg</span><span class="p">)</span>
+    <span class="n">raw2</span> <span class="o">=</span> <span class="n">angle_to_raw</span><span class="p">(</span><span class="n">angle2_deg</span><span class="p">)</span>
+    <span class="n">pkt</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s1">'&lt;BHHB'</span><span class="p">,</span> <span class="mh">0xA5</span><span class="p">,</span> <span class="n">raw1</span><span class="p">,</span> <span class="n">raw2</span><span class="p">,</span> <span class="mh">0x5A</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pkt</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_feedback</span><span class="p">(</span><span class="n">response</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">response</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span> <span class="ow">and</span> <span class="n">response</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mh">0xAA</span> <span class="ow">and</span> <span class="n">response</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="mh">0x55</span><span class="p">:</span>
+        <span class="n">drive1</span> <span class="o">=</span> <span class="n">response</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="mf">255.0</span>
+        <span class="n">drive2</span> <span class="o">=</span> <span class="n">response</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">/</span> <span class="mf">255.0</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Drive1: </span><span class="si">{</span><span class="n">drive1</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">, Drive2: </span><span class="si">{</span><span class="n">drive2</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Bad feedback packet: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">hex</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">serial</span><span class="o">.</span><span class="n">Serial</span><span class="p">(</span><span class="n">PORT</span><span class="p">,</span> <span class="n">BAUD</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">TIMEOUT</span><span class="p">)</span> <span class="k">as</span> <span class="n">ser</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Opened serial port </span><span class="si">{</span><span class="n">PORT</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+        <span class="n">angle1</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s1">'Enter target angle for Motor 1 (0–360): '</span><span class="p">))</span>
+        <span class="n">angle2</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s1">'Enter target angle for Motor 2 (0–360): '</span><span class="p">))</span>
+
+        <span class="n">pkt</span> <span class="o">=</span> <span class="n">build_setpoint_packet</span><span class="p">(</span><span class="n">angle1</span><span class="p">,</span> <span class="n">angle2</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Sending setpoint packet: </span><span class="si">{</span><span class="n">pkt</span><span class="o">.</span><span class="n">hex</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">ser</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">pkt</span><span class="p">)</span>
+
+        <span class="c1"># Try to read feedback for a short period</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="k">while</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span> <span class="o">&lt;</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="n">resp</span> <span class="o">=</span> <span class="n">ser</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">resp</span><span class="p">:</span>
+                <span class="n">parse_feedback</span><span class="p">(</span><span class="n">resp</span><span class="p">)</span>
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
 
 
 
@@ -1065,7 +1446,8 @@
 
 
 
-
+  
+  
 
 
 
