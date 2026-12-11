@@ -7,7 +7,7 @@ title: Component Selection
 
 For each part in the Bill of Materials, this page compares the selected part against other types of parts that do a similar job, then gives the choice and the reasoning. Prices are the unit prototype prices from the BOM (11/4/2026).
 
-<!-- IMAGES: each image line below is commented out. To show a picture, save it in the assets folder with the filename shown (or change the filename) and remove the <!-- and --> around that line. -->
+<!-- IMAGES: each image line below is commented out. To show a picture, save it in the assets folder with the filename shown (or change the filename)-->
 
 ---
 
