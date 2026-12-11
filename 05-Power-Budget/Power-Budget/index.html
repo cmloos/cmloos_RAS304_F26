@@ -92,7 +92,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overview" class="md-skip">
+        <a href="#power-budget" class="md-skip">
           Skip to content
         </a>
       
@@ -768,6 +768,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -810,6 +812,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -829,10 +833,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#conclusions" class="md-nav__link">
+  <a href="#all-major-components" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Conclusions
+        All Major Components
       
     </span>
   </a>
@@ -840,10 +844,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resouces" class="md-nav__link">
+  <a href="#5-v-power-rail" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Resouces
+        +5 V Power Rail
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#external-power-source-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        External Power Source 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lm7805-thermal-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LM7805 Thermal Check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusions
       
     </span>
   </a>
@@ -1058,6 +1095,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1077,10 +1116,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#conclusions" class="md-nav__link">
+  <a href="#all-major-components" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Conclusions
+        All Major Components
       
     </span>
   </a>
@@ -1088,10 +1127,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resouces" class="md-nav__link">
+  <a href="#5-v-power-rail" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Resouces
+        +5 V Power Rail
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#external-power-source-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        External Power Source 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lm7805-thermal-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LM7805 Thermal Check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusions
       
     </span>
   </a>
@@ -1171,20 +1243,246 @@
   
 
 
-  <h1>Power Budget</h1>
-
+<h1 id="power-budget">Power Budget</h1>
+<p><strong>Team Number:</strong> [103]<br>
+<strong>Project Name:</strong> [Robotic Arm Controller]<br>
+<strong>Team Member Name:</strong> [Connor Loos]<br>
+<strong>Version:</strong> 1 (BOM dated 11/4/2026)</p>
 <h2 id="overview">Overview</h2>
-<p>Write a overview of what you did and why you did a Power Budget.</p>
-<blockquote>
-<p>Capture your power budge as a image to display. Take time to get clean breaks and a well organized layout.</p>
-</blockquote>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../budgetPg1.png" data-desc-position="bottom"><img alt="budget1" height:_300_="" src="../budgetPg1.png" style="" width:_350_=""></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../budgetPg2.png" data-desc-position="bottom"><img alt="budget2" height:_300_="" src="../budgetPg2.png" style="" width:_350_=""></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../budgetPg3.png" data-desc-position="bottom"><img alt="budget3" height:_300_="" src="../budgetPg3.png" style="" width:_350_=""></a></p>
+<p>This power budget adds up the current that every powered part in the Bill of Materials could draw, then checks that the regulator and the wall supply can deliver it. The design has a single regulated rail: a wall supply feeds barrel jack J4, and an LM7805 linear regulator turns it into +5 V for the PIC18F56Q71 Curiosity Nano and the indicator parts. A 25% safety margin is applied to the rail, as in the example budget.</p>
+<h2 id="all-major-components">All Major Components</h2>
+<table>
+<thead>
+<tr>
+<th>Component Name</th>
+<th>Part Number</th>
+<th>Supply Voltage Range</th>
+<th>Qty.</th>
+<th>Max Current per Unit (mA)</th>
+<th>Total Current (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PIC18F56Q71 Curiosity Nano</td>
+<td>EV01G21A</td>
+<td>+1.8 V to +5.5 V (VTG)</td>
+<td>1</td>
+<td>500</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Green LED, SMD 0402 (D1–D3)</td>
+<td>599-1A80-147F</td>
+<td>+5 V rail</td>
+<td>3</td>
+<td>20 (assumed)</td>
+<td>60</td>
+</tr>
+<tr>
+<td>NTC thermistor, 100 Ω (R1–R3)</td>
+<td>ERT-J1VA101J</td>
+<td>+5 V rail</td>
+<td>3</td>
+<td>5 (assumed)</td>
+<td>15</td>
+</tr>
+<tr>
+<td>LM7805 quiescent current</td>
+<td>LM7805CT/NOPB</td>
+<td>+7.5 V to +35 V</td>
+<td>1</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Passive parts: J4, F1, J1–J3, C1, C2</td>
+<td>See BOM</td>
+<td>n/a</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The Nano figure is the 500 mA limit on the board's VBUS supply. It is a worst case, since the microcontroller itself draws far less. The LM7805 quiescent current flows from the input supply, not from the 5 V rail.</p>
+<h2 id="5-v-power-rail">+5 V Power Rail</h2>
+<table>
+<thead>
+<tr>
+<th>Component Name</th>
+<th>Part Number</th>
+<th>Supply Voltage Range</th>
+<th>Qty.</th>
+<th>Max Current per Unit (mA)</th>
+<th>Total Current (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PIC18F56Q71 Curiosity Nano</td>
+<td>EV01G21A</td>
+<td>+1.8 V to +5.5 V (VTG)</td>
+<td>1</td>
+<td>500</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Green LED, SMD 0402 (D1–D3)</td>
+<td>599-1A80-147F</td>
+<td>+5 V rail</td>
+<td>3</td>
+<td>20</td>
+<td>60</td>
+</tr>
+<tr>
+<td>NTC thermistor, 100 Ω (R1–R3)</td>
+<td>ERT-J1VA101J</td>
+<td>+5 V rail</td>
+<td>3</td>
+<td>5</td>
+<td>15</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Subtotal</strong></td>
+<td><strong>575 mA</strong></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Safety Margin</strong></td>
+<td><strong>25%</strong></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Total Current Required on +5 V Rail</strong></td>
+<td><strong>718.75 mA</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Regulator</th>
+<th>Part Number</th>
+<th>Input Voltage Range</th>
+<th>Qty.</th>
+<th>Max Current (mA)</th>
+<th>Total Current (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+5 V regulator</td>
+<td>LM7805CT/NOPB</td>
+<td>+7.5 V to +35 V</td>
+<td>1</td>
+<td>1000</td>
+<td>1000</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Total Remaining Current Available on +5 V Rail</strong></td>
+<td><strong>281.25 mA</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The LM7805 is rated up to 1.5 A, but its dropout specification is given at 1 A and it is thermally limited, so 1000 mA is used.</p>
+<h2 id="external-power-source-1">External Power Source 1</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Component Name</th>
+<th>Part Number</th>
+<th>Output Voltage</th>
+<th>Max Current (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Power Source 1 Selection</strong></td>
+<td>Plug-in wall supply via barrel jack J4</td>
+<td>Your supply; jack 474-PRT-00119</td>
+<td>+9 V (assumed)</td>
+<td>2000 (assumed)</td>
+</tr>
+<tr>
+<td><strong>Power Rails Connected to External Power Source 1</strong></td>
+<td>+5 V regulator</td>
+<td>LM7805CT/NOPB</td>
+<td>+5 V</td>
+<td>1000</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><strong>Total Remaining Current Available on External Power Source 1</strong></td>
+<td></td>
+<td><strong>1000 mA</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Estimate</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draw from the source (rail requirement + LM7805 quiescent)</td>
+<td>726.75 mA</td>
+</tr>
+<tr>
+<td>Source current remaining</td>
+<td>1273.25 mA</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lm7805-thermal-check">LM7805 Thermal Check</h2>
+<p>A linear regulator turns the difference between its input and output voltage into heat, so the wall supply voltage matters here.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power dissipated at the required current ((9 V − 5 V) × 718.75 mA)</td>
+<td>2.88 W</td>
+</tr>
+<tr>
+<td>Thermal resistance, junction to air, TO-220 with no heatsink</td>
+<td>65 °C/W</td>
+</tr>
+<tr>
+<td>Estimated junction temperature rise</td>
+<td>about 187 °C</td>
+</tr>
+</tbody>
+</table>
 <h2 id="conclusions">Conclusions</h2>
-<p>From the prepare Power Budget, .....</p>
-<h2 id="resouces">Resouces</h2>
-<p>The power budget as a PDF download is available <a href="../PowerBudgetExample.pdf"><em>here</em></a>, and a Microsoft Excel Sheet <a href="../PowerBudgetExample.xlsx"><em>here</em></a>.</p>
+<ul>
+<li><strong>Current:</strong> The +5 V rail needs 718.75 mA including margin, which leaves 281.25 mA of headroom on the 1000 mA regulator. A wall supply rated for at least 1 A covers the 726.75 mA estimated draw.</li>
+<li><strong>Heat:</strong> At worst-case current the LM7805 would dissipate about 2.9 W from a 9 V supply. Without a heatsink that exceeds the regulator's 125 °C operating limit, so it would go into thermal shutdown. The worst case is pessimistic because the Nano is budgeted at its 500 mA limit, but a heatsink, a lower input voltage (the LM7805 needs at least 7.5 V), or a measured current draw would settle it.</li>
+<li><strong>Not included:</strong> The BOM has no motors, motor drivers, or battery, and any load plugged into headers J1–J3 is not counted. A battery-life section is not needed because the design has no battery.</li>
+</ul>
 
 
 
